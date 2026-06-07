@@ -1,56 +1,127 @@
-# Welcome to your Expo app 👋
+# Users List App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native app that displays a list of users with search functionality, pagination, and offline caching capabilities.
 
-## Get started
+## Features
 
-1. Install dependencies
+### 📋 User Display
 
-   ```bash
-   npm install
-   ```
+- Display users in a clean card layout with avatar, name, username, email, and address
+- Real-time search filtering by name or username
+- Responsive card design with consistent styling
 
-2. Start the app
+### 🔍 Search & Filtering
 
-   ```bash
-   npx expo start
-   ```
+- Instant search across user names and usernames
+- Query-based filtering with optimized re-renders using `useCallback`
+- Clear visual feedback while searching
 
-In the output, you'll find options to open the app in a
+### 📄 Pagination & Load More
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Dynamic page size calculation based on total users
+- "Load More" button to progressively load additional users
+- Smart pagination state management using Redux
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 💾 Offline Support & Caching
 
-## Get a fresh project
+- Automatic caching of users data using AsyncStorage
+- 10-minute cache validation - fetches fresh data if cache expires
+- Offline banner indicator showing cached data status
+- Fallback to cached data if network request fails
 
-When you're ready, run:
+### ⚡ Loading States
+
+- Skeleton loading animation for initial data fetch
+- Shimmer effect using React Native Animated API
+- Loading indicator on "Load More" button
+- Error state with retry functionality
+
+## Code Techniques
+
+### State Management
+
+- **Redux Toolkit** with async thunks for managing complex user states
+- `createAsyncThunk` for handling API calls with pending/fulfilled/rejected states
+- Slice pattern for organized reducer logic
+
+### Performance Optimization
+
+- `useCallback` hooks to memoize event handlers (search, load more, retry)
+- Optimized list rendering with `renderItem` and `keyExtractor` memoization
+- Efficient filtering algorithm to avoid unnecessary re-calculations
+
+### Caching Strategy
+
+- Dual-layer caching: in-memory state + persistent AsyncStorage
+- Timestamp-based cache validation
+- Graceful fallback to cached data on network errors
+
+### UI/UX Patterns
+
+- Skeleton loading screens for better perceived performance
+- Shimmer animation using React Native's Animated API
+- Conditional rendering for empty states, errors, and offline scenarios
+- Safe area layout for proper notch/status bar handling
+
+### API Integration
+
+- Async data fetching from JSONPlaceholder API
+- Error handling with graceful degradation
+- Simulated load more delay (600ms) for realistic UX
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm/yarn installed
+- Expo CLI installed
+
+### Installation
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Running the App
 
-### Other setup steps
+```bash
+# Start the development server
+npm start
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+# Run on Android
+npm run android
 
-## Learn more
+# Run on iOS
+npm run ios
 
-To learn more about developing your project with Expo, look at the following resources:
+# Run on Web
+npm run web
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project Structure
 
-## Join the community
+```
+src/
+├── components/        # Reusable UI components
+│   ├── UserCard.jsx
+│   ├── UserCardSkeleton.jsx
+│   ├── SearchBar.jsx
+│   └── ...
+├── redux/            # Redux store and slices
+│   ├── store.js
+│   └── features/users/usersSlice.js
+├── screens/          # Screen components
+│   └── UserListScreen.jsx
+└── styles/           # Centralized styling
+    ├── colors.js
+    └── globalStyles.js
+```
 
-Join our community of developers creating universal apps.
+## Technologies Used
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **React Native** - Cross-platform mobile framework
+- **Expo** - React Native development platform
+- **Redux Toolkit** - State management
+- **React Redux** - Redux bindings for React
+- **AsyncStorage** - Local data persistence
+- **Feather Icons** - Icon library
